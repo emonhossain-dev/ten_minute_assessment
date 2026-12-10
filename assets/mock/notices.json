@@ -1,0 +1,136 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false,
+      "attachment_url": "https://example.com/schedule.pdf"
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true,
+      "attachment_url": null
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false,
+      "attachment_url": "https://example.com/syllabus.pdf"
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true,
+      "attachment_url": null
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true,
+      "attachment_url": "https://example.com/recording-link"
+    },
+    {
+      "id": "n_006",
+      "category": "events",
+      "title_en": "Annual Cultural Fest Registration",
+      "title_bn": "বার্ষিক সাংস্কৃতিক উৎসবের নিবন্ধন",
+      "body_en": "Register your team for the upcoming cultural fest before Friday.",
+      "body_bn": "আগামী শুক্রবারের মধ্যে আসন্ন সাংস্কৃতিক উৎসবের জন্য আপনার দল নিবন্ধন করুন।",
+      "published_at": "08:15:00",
+      "is_read": false,
+      "attachment_url": "https://example.com/fest-form.pdf"
+    },
+    {
+      "id": "n_007",
+      "category": "exams",
+      "title_en": "Midterm Results Published",
+      "title_bn": "মিডটার্ম পরীক্ষার ফলাফল প্রকাশিত হয়েছে",
+      "body_en": "Check your portal for midterm grades and feedback.",
+      "body_bn": "মিডটার্মের গ্রেড এবং মতামতের জন্য আপনার পোর্টাল চেক করুন।",
+      "published_at": "10:30:00",
+      "is_read": false,
+      "attachment_url": null
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Library Timings Updated",
+      "title_bn": "গ্রন্থাগারের সময়সূচী আপডেট করা হয়েছে",
+      "body_en": "Library will remain open until 9 PM during exam week.",
+      "body_bn": "পরীক্ষার সপ্তাহে লাইব্রেরি রাত ৯টা পর্যন্ত খোলা থাকবে।",
+      "published_at": "12:00:00",
+      "is_read": true,
+      "attachment_url": null
+    },
+    {
+      "id": "n_009",
+      "category": "classes",
+      "title_en": "Guest Lecture on AI",
+      "title_bn": "কৃত্রিম বুদ্ধিমত্তা বিষয়ক বিশেষ বক্তৃতা",
+      "body_en": "Join the guest lecture on Generative AI this Thursday in Hall B.",
+      "body_bn": "এই বৃহস্পতিবার হল বি-তে জেনারেটিভ এআই বিষয়ক বিশেষ বক্তৃতায় যোগ দিন।",
+      "published_at": "14:20:00",
+      "is_read": false,
+      "attachment_url": "https://example.com/poster.jpg"
+    },
+    {
+      "id": "n_010",
+      "category": "events",
+      "title_en": "Sports Club Tryouts",
+      "title_bn": "স্পোর্টস ক্লাবের ট্রায়াল",
+      "body_en": "Cricket and Football tryouts begin this Saturday at the main ground.",
+      "body_bn": "এই শনিবার মূল মাঠে ক্রিকেট ও ফুটবল ট্রায়াল শুরু হবে।",
+      "published_at": "15:45:00",
+      "is_read": true,
+      "attachment_url": null
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Cafeteria Menu Changes",
+      "title_bn": "ক্যাফেটেরিয়ার মেনুতে পরিবর্তন",
+      "body_en": "New healthy meal options are now available at the central cafeteria.",
+      "body_bn": "কেন্দ্রীয় ক্যাফেটেরিয়ায় এখন নতুন স্বাস্থ্যকর খাবারের অপশন পাওয়া যাচ্ছে।",
+      "published_at": "16:50:00",
+      "is_read": false,
+      "attachment_url": null
+    },
+    {
+      "id": "n_012",
+      "category": "exams",
+      "title_en": "Assignment Submission Deadline",
+      "title_bn": "অ্যাসাইনমেন্ট জমা দেওয়ার শেষ সময়",
+      "body_en": "Physics lab report submission deadline is extended by 2 days.",
+      "body_bn": "পদার্থবিজ্ঞান ল্যাব রিপোর্ট জমা দেওয়ার সময়সীমা ২ দিন বাড়ানো হয়েছে।",
+      "published_at": "18:10:00",
+      "is_read": false,
+      "attachment_url": "https://example.com/guidelines.pdf"
+    }
+  ]
+}

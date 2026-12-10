@@ -1,0 +1,37 @@
+name: ten_minute
+description: "A notice board Flutter application."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
+  go_router: ^14.6.2
+  dio: ^5.7.0
+  freezed_annotation: ^3.1.0
+  shared_preferences: ^2.3.4
+  easy_localization: ^3.0.7
+  shimmer: ^3.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.17.1
+  freezed: ^4.0.3
+  riverpod_generator: ^4.0.10
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/mock/
+    - assets/translations/
