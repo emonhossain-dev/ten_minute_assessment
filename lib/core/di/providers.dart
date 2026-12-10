@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/notices/data/datasources/mock_notice_adapter.dart';
 import '../../features/notices/data/repositories/notice_repository_impl.dart';
@@ -9,6 +10,12 @@ import '../debug/debug_switch.dart';
 
 /// Composition root. This is the only place that connects the data layer to
 /// the domain interface, so screens and notifiers never import `data/`.
+/// Overridden in `main()` with the already-loaded instance, so reading it is
+/// synchronous everywhere else (no loading flash for the saved theme).
+final sharedPreferencesProvider = Provider<SharedPreferences>(
+  (ref) => throw UnimplementedError('Override in main()'),
+);
+
 final debugSwitchProvider = Provider<DebugSwitch>((ref) => DebugSwitch());
 
 final dioProvider = Provider<Dio>((ref) {

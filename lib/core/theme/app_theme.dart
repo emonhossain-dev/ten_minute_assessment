@@ -23,6 +23,9 @@ class AppTheme {
     return _build(
       scheme,
       background: AppColors.lightBackground,
+      snackBackground: AppColors.ink,
+      snackForeground: Colors.white,
+      snackAction: const Color(0xFFFFB454),
       tokens: const AppTokens(
         unreadSurface: AppColors.primaryLight,
         readSurface: AppColors.lightSurface,
@@ -49,6 +52,11 @@ class AppTheme {
     return _build(
       scheme,
       background: AppColors.darkBackground,
+      // The day-theme snackbar colour (ink) would vanish on the dark
+      // background, so the night theme uses a light snackbar instead.
+      snackBackground: const Color(0xFFE8F1F5),
+      snackForeground: AppColors.ink,
+      snackAction: const Color(0xFF0B6A80),
       tokens: const AppTokens(
         unreadSurface: AppColors.darkUnread,
         readSurface: AppColors.darkSurface,
@@ -63,6 +71,9 @@ class AppTheme {
     ColorScheme scheme, {
     required Color background,
     required AppTokens tokens,
+    required Color snackBackground,
+    required Color snackForeground,
+    required Color snackAction,
   }) {
     return ThemeData(
       useMaterial3: true,
@@ -71,9 +82,9 @@ class AppTheme {
       extensions: [tokens],
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.ink,
-        contentTextStyle: const TextStyle(color: Colors.white),
-        actionTextColor: const Color(0xFFFFB454),
+        backgroundColor: snackBackground,
+        contentTextStyle: TextStyle(color: snackForeground),
+        actionTextColor: snackAction,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.m),
         ),
@@ -82,7 +93,15 @@ class AppTheme {
         shape: const StadiumBorder(),
         side: BorderSide(color: scheme.outlineVariant),
         selectedColor: scheme.primary,
-        labelStyle: TextStyle(color: scheme.onSurface),
+        // Selected chips sit on `primary`, so their label must use
+        // `onPrimary` (light cyan primary in the night theme needs dark text).
+        labelStyle: TextStyle(
+          color: WidgetStateColor.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? scheme.onPrimary
+                : scheme.onSurface,
+          ),
+        ),
         secondaryLabelStyle: TextStyle(color: scheme.onPrimary),
         checkmarkColor: scheme.onPrimary,
       ),

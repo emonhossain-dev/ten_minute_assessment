@@ -39,6 +39,9 @@ class L10nKeys {
 
   static const switchLanguage = 'switch_language';
   static const languageTooltip = 'language_tooltip';
+  static const switchToNight = 'switch_to_night';
+  static const switchToDay = 'switch_to_day';
+
   static const debugMenu = 'debug_menu';
   static const debugFailLoad = 'debug_fail_load';
   static const debugFailSave = 'debug_fail_save';

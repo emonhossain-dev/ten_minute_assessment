@@ -1,11 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/debug/debug_switch.dart';
 import '../../../../core/di/providers.dart';
 import '../../../../core/localization/l10n_keys.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/theme_mode_notifier.dart';
 import '../../domain/entities/notice.dart';
 import '../providers/notice_providers.dart';
 import '../utils/notice_format.dart';
@@ -37,14 +39,29 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
     final unreadCount = async.value?.where((n) => !n.isRead).length ?? 0;
     final isEnglish = context.locale.languageCode == 'en';
 
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            _buildHeader(isEnglish),
-            _buildFilters(unreadCount),
-            Expanded(child: _buildBody(async, isEnglish)),
-          ],
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    // No AppBar here, so tell the OS which status/navigation bar icons to use
+    // (dark icons on the day theme, light icons on the night theme).
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+        statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+        systemNavigationBarColor: Theme.of(context).scaffoldBackgroundColor,
+        systemNavigationBarIconBrightness: isDark
+            ? Brightness.light
+            : Brightness.dark,
+      ),
+      child: Scaffold(
+        body: SafeArea(
+          child: Column(
+            children: [
+              _buildHeader(isEnglish, isDark),
+              _buildFilters(unreadCount),
+              Expanded(child: _buildBody(async, isEnglish)),
+            ],
+          ),
         ),
       ),
     );
@@ -52,7 +69,7 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
 
   // ---------------------------------------------------------------- header
 
-  Widget _buildHeader(bool isEnglish) {
+  Widget _buildHeader(bool isEnglish, bool isDark) {
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -88,20 +105,23 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
               isEnglish ? const Locale('bn') : const Locale('en'),
             ),
           ),
-          PopupMenuButton<_DebugAction>(
-            tooltip: L10nKeys.debugMenu.tr(),
-            icon: const Icon(Icons.bug_report_outlined),
-            onSelected: _onDebugAction,
-            itemBuilder: (context) => [
-              PopupMenuItem(
-                value: _DebugAction.failLoad,
-                child: Text(L10nKeys.debugFailLoad.tr()),
+          IconButton(
+            tooltip: (isDark ? L10nKeys.switchToDay : L10nKeys.switchToNight)
+                .tr(),
+            icon: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 250),
+              transitionBuilder: (child, animation) => RotationTransition(
+                turns: Tween<double>(begin: 0.75, end: 1).animate(animation),
+                child: FadeTransition(opacity: animation, child: child),
               ),
-              PopupMenuItem(
-                value: _DebugAction.failSave,
-                child: Text(L10nKeys.debugFailSave.tr()),
+              child: Icon(
+                isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+                key: ValueKey(isDark),
               ),
-            ],
+            ),
+            onPressed: () => ref
+                .read(themeModeProvider.notifier)
+                .setMode(isDark ? ThemeMode.light : ThemeMode.dark),
           ),
         ],
       ),

@@ -34,6 +34,6 @@
   "debug_menu": "Debug",
   "debug_fail_load": "Fail next load",
   "debug_fail_save": "Fail next save",
-  "debug_load_armed": "Next load will fail. Pull down to refresh.",
-  "debug_save_armed": "Next save will fail. Open a notice to see the rollback."
+  "switch_to_night": "Switch to night mode",
+  "switch_to_day": "Switch to day mode"
 }
