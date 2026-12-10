@@ -123,6 +123,21 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
                 .read(themeModeProvider.notifier)
                 .setMode(isDark ? ThemeMode.light : ThemeMode.dark),
           ),
+          PopupMenuButton<_DebugAction>(
+            tooltip: L10nKeys.debugMenu.tr(),
+            icon: const Icon(Icons.bug_report_outlined),
+            onSelected: _onDebugAction,
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                value: _DebugAction.failLoad,
+                child: Text(L10nKeys.debugFailLoad.tr()),
+              ),
+              PopupMenuItem(
+                value: _DebugAction.failSave,
+                child: Text(L10nKeys.debugFailSave.tr()),
+              ),
+            ],
+          ),
         ],
       ),
     );
